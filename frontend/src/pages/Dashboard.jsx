@@ -127,22 +127,40 @@ export default function Dashboard({ toast }) {
         </div>
         {lowStock.length === 0
           ? <div className="empty">No active alerts</div>
-          : lowStock.map(item => (
-            <div key={item.id} className="alert-item">
-              <div className="alert-dot" style={{ background: item.quantity === 0 ? 'var(--red)' : 'var(--amber)' }}/>
-              <div>
-                <div className="alert-text">
-                  <strong>{item.name}</strong>
-                  {item.quantity === 0
-                    ? ' is out of stock. Auto-reorder rule triggered.'
-                    : ` below reorder threshold (${item.quantity} / min ${item.reorderLevel}).`}
-                </div>
-                <div className="alert-time">
-                  {item.quantity === 0 ? 'AUTO-PO raised' : 'Manual review needed'}
+          : lowStock.map(item => {
+            const suggested = item.reorderQuantity
+              ? item.reorderQuantity
+              : Math.max((item.reorderLevel * 2) - item.quantity, item.reorderLevel);
+
+            return (
+              <div key={item.id} className="alert-item">
+                <div className="alert-dot" style={{ background: item.quantity === 0 ? 'var(--red)' : 'var(--amber)' }}/>
+                <div>
+                  <div className="alert-text">
+                    <strong>{item.name}</strong>
+                    {item.quantity === 0
+                      ? ' is out of stock. Raise purchase order immediately.'
+                      : ` below reorder threshold (${item.quantity} / min ${item.reorderLevel}).`}
+                    {item.supplier?.leadTimeDays != null && (
+                      <span style={{ color: 'var(--gray-400)' }}>
+                        {' '}Expected restock in {item.supplier.leadTimeDays} day{item.supplier.leadTimeDays !== 1 ? 's' : ''} (supplier lead time).
+                      </span>
+                    )}
+                    <span style={{
+                      marginLeft:6, fontSize:11,
+                      background:'#EFF6FF', color:'#1D4ED8',
+                      padding:'1px 7px', borderRadius:10, fontWeight:600
+                    }}>
+                      Suggest: order {suggested} units
+                    </span>
+                  </div>
+                  <div className="alert-time">
+                    {item.quantity === 0 ? 'AUTO-PO raised' : 'Manual review needed'}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))
+            );
+          })
         }
       </div>
     </>

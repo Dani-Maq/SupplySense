@@ -14,6 +14,11 @@ export const api={
     getLowStock:()=>client.get('/items/low-stock').then(r=>r.data),
     searchItems:(name)=>client.get(`/items/search?name=${name}`).then(r=>r.data),
 
+     // Login
+    login: (username, password) =>
+    client.post('/auth/login', { username, password }).then(r => r.data),
+
+
     //Categories
     getCategories:()=>client.get('/categories').then(r=>r.data),
     createCategory:(data)=>client.post('/categories',data).then(r=>r.data),
@@ -29,4 +34,6 @@ export const api={
     createOrder:(data)=>client.post('/orders',data).then(r=>r.data),
     updateOrderStatus:(id,status)=>client.put(`/orders/${id}/status`,{status}).then(r=>r.data),
     markDelivered:(id)=>client.post(`/orders/${id}/receive`).then(r=>r.data)
+
+    
 };

@@ -145,7 +145,8 @@ export default function Orders({ toast }) {
             >
               <option value="">— Select supplier —</option>
               {suppliers.map(s => (
-                <option key={s.id} value={s.id}>{s.name}</option>
+                <option key={s.id} value={s.id}>
+                  {s.name}{s.leadTimeDays ? `· ${s.leadTimeDays} days lead` : ''}</option>
               ))}
             </select>
           </div>
