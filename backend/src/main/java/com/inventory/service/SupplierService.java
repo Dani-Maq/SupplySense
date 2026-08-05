@@ -36,6 +36,7 @@ public class SupplierService
 		Supplier existing = getSupplierById(id);
 		existing.setName(updated.getName());
 		existing.setAddress(updated.getAddress());
+		existing.setLeadTimeDays(updated.getLeadTimeDays());
 		existing.setContactEmail(updated.getContactEmail());
 		existing.setPhone(updated.getPhone());
 		return supplierRepository.save(existing);
